@@ -1,0 +1,5 @@
+Build and deploy:
+1. npm install
+2. npm run dev
+3. npm run build
+4. Deploy dist/ to gh-pages

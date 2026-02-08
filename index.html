@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>EmergentForm</title>
+  </head>
+  <body>
+    <div id="app">
+      <header class="topbar">
+        <h1>EmergentForm</h1>
+        <div class="topbar-actions">
+          <button id="fit-view">Fit View</button>
+          <button id="reset-camera">Reset Camera</button>
+          <button id="toggle-projection">Perspective</button>
+        </div>
+      </header>
+
+      <div class="mobile-tabs" role="tablist" aria-label="Views">
+        <button class="mobile-tab active" data-tab="pattern" role="tab">2D Pattern</button>
+        <button class="mobile-tab" data-tab="preview" role="tab">3D Preview</button>
+      </div>
+
+      <main class="split">
+        <section class="pane pane-pattern active" data-pane="pattern">
+          <div class="pane-title">
+            <span>2D Pattern</span>
+            <span id="brush-indicator" class="badge">Brush Off</span>
+          </div>
+          <canvas id="pattern-canvas"></canvas>
+          <div class="overlay" id="overlay-2d"></div>
+        </section>
+        <section class="pane pane-preview" data-pane="preview">
+          <div class="pane-title">
+            <span>3D Preview</span>
+            <span id="mesh-status" class="badge">Idle</span>
+          </div>
+          <canvas id="preview-canvas"></canvas>
+          <div class="overlay" id="overlay-3d"></div>
+        </section>
+      </main>
+
+      <section class="control-bar">
+        <div class="control-group">
+          <button id="play-pause">Pause</button>
+          <button id="step">Step</button>
+          <button id="reset">Reset</button>
+          <button id="toggle-brush">Brush</button>
+        </div>
+        <div class="control-group">
+          <button id="export-png">Screenshot</button>
+          <button id="export-obj">Export OBJ</button>
+          <button id="export-stl">Export STL</button>
+          <button id="export-gltf">Export GLTF</button>
+        </div>
+        <div class="control-group">
+          <button id="save-preset">Save Preset</button>
+          <button id="load-preset">Load Preset</button>
+          <button id="share-url">Copy Share URL</button>
+          <input type="file" id="preset-input" accept="application/json" hidden />
+        </div>
+      </section>
+
+      <div id="toast"></div>
+    </div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
